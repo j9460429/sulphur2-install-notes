@@ -1,0 +1,22 @@
+# 不要傳模型檔
+*.gguf
+*.safetensors
+*.bin
+*.pth
+*.ckpt
+
+# 不要傳生成的影片
+*.mp4
+*.webm
+*.gif
+outputs/
+generated/
+
+# 系統
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/

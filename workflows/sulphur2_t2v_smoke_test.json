@@ -1,0 +1,29 @@
+{
+  "_comment": "Sulphur 2 text-to-video smoke test — 384x576, 3 sec, lowest VRAM config",
+  "_note": "這是骨架 workflow，實際 node 名稱要等 ComfyUI_LTX2_SM 載入後在 ComfyUI 介面拖出來校正",
+  "_target_specs": {
+    "resolution": "384x576 (vertical Shorts ratio)",
+    "duration_seconds": 3,
+    "fps": 24,
+    "steps": 8,
+    "cfg": 2.5,
+    "quant": "Q6_K (or your installed level)"
+  },
+  "_workflow_instructions": [
+    "1. 在 ComfyUI 拖入 LTX2_GGUFLoader node",
+    "2. 選 sulphur_distil-Q6_K.gguf",
+    "3. 接 LTX2_VAELoader (ltx_2.3_vae.safetensors)",
+    "4. 接 LTX2_T5Loader (ltx_2.3_t5.safetensors)",
+    "5. 加 LTX2_DistillLoRA node 接 lora",
+    "6. 加 KSampler with steps=8 cfg=2.5",
+    "7. 加 LTX2_VideoDecoder → SaveVideo",
+    "8. Prompt 範例：'A cyberpunk cat walking in neon-lit Tokyo street at night, cinematic shot'",
+    "9. 第一次跑會慢（model load），第二次跑速度才會穩"
+  ],
+  "_low_vram_tips": [
+    "如果 OOM：把 resolution 降到 256x384",
+    "如果還 OOM：duration 從 3s 降到 2s",
+    "如果還 OOM：用 Q4_K_S 或 Q3_K_S 量化",
+    "如果還 OOM：啟用 ComfyUI --lowvram --cpu-vae 參數"
+  ]
+}
